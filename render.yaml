@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: rapido-v3-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /salud
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DB_HOST
+        fromDatabase:
+          name: rapido-v3-db
+          property: host
+      - key: DB_NAME
+        fromDatabase:
+          name: rapido-v3-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: rapido-v3-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: rapido-v3-db
+          property: password
+databases:
+  - name: rapido-v3-db
+    plan: free
+    ipAllowList: []
